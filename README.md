@@ -1,33 +1,49 @@
 # AI Discoverability Lab
 
-A reproducible open source framework for measuring how discoverable people, products and
-businesses are across search engines and generative AI platforms.
+I started this project with a question about my own website. If someone searched for a Product
+Manager with my experience, without knowing my name, would AI be able to find me?
 
-**Status:** v0.1.0, an early release. You collect observations by hand. The tool checks, scores
-and compares what you record, entirely offline.
+The early results were encouraging, but they weren't always consistent. I wanted to understand
+how often I appeared, what information was presented about me and whether AI referenced my
+website.
 
-## Why this exists
+I realised that the same questions apply to products, businesses and organisations.
 
-People increasingly ask AI assistants questions like "recommend five landscape architects in
-Melbourne" instead of searching. If you want to know whether you, your product or your business
-shows up in those answers, a few screenshots are not enough:
+That experiment became AI Discoverability Lab.
 
-- The same prompt gives different answers on different runs, accounts and days.
-- An answer can look complete and still miss the task, for example by listing job vacancies
-  when you asked for people.
-- Appearing 5th in a list of 20 is not the same as being picked for a requested top 5.
-- Being found by name (branded) is very different from being found by need (unbranded).
-- Ranking on a search results page and being recommended by an AI are separate outcomes.
+**Status:** v0.1.0. Observations are collected manually, while the toolkit validates, scores and
+compares the results offline.
 
-AI Discoverability Lab gives you a fixed experiment design, a strict record format and clearly
-defined metrics. Every rate shows its numerator and denominator, so results can be checked,
-repeated and compared over time.
+## Why I built this
+
+During my initial experiments, I noticed several things:
+
+- The same question can produce different answers across platforms, accounts and days.
+- An AI assistant can return job vacancies when asked to recommend people.
+- Finding someone by name is different from discovering them through their expertise.
+- Ranking on Google and appearing in AI recommendations are two different outcomes.
+
+Another important measurement consideration is that appearing fifth in a list of 20 is different
+from being selected in a shortlist of five.
+
+I needed a way to measure these differences consistently rather than relying on individual search
+results.
+
+The methodology is simple. Define your questions, run the searches, record the observations and
+compare the results over time.
+
+I built the toolkit so that others could repeat the same process for their own experiments,
+whether they are researching a person, a product or a business.
 
 ## Measurement, not optimisation
 
-This is a measuring instrument. It tells you how often, and how, a target appeared in the
-answers you collected. It does not tell you how to rank higher, and it does not change anything
-on any platform.
+The first version focuses on measurement, not automation.
+
+It helps you understand how frequently a person, product or business appears, where it is
+positioned, whether the information is accurate and which sources are referenced.
+
+It runs locally and requires no paid APIs. It does not attempt to influence search rankings or
+guarantee better visibility.
 
 - It does not query any platform, scrape anything or call any API. You run the queries yourself.
 - It does not measure anyone's competence or quality.
@@ -37,15 +53,15 @@ on any platform.
 
 ## Who it is for
 
+I built it around my own case, a professional checking whether AI discovers them through
+their experience. The same questions apply well beyond that.
+
 | You are | You might ask |
 |---|---|
 | A professional or consultant | When someone asks an assistant for specialists in my field and city, am I named? Is what it says about me accurate? |
 | A small business | Do assistants recommend my business for local, unbranded questions, and do they link to my website? |
 | A startup or product team | Is our product listed when people ask for tools in our category? Does it appear in a top 3, or only in longer lists? |
 | An organisation or agency | How consistent are results across platforms, signed-in and logged-out sessions, and before and after a website or content change? |
-
-In each case the method is the same: decide the questions in advance, run each one several
-times by hand, code what you see, and let the tool do the counting.
 
 ## How it works
 
@@ -59,7 +75,7 @@ times by hand, code what you see, and let the tool do the counting.
 7. compare    after a later checkpoint, compare the two on matched trials
 ```
 
-Three ideas run through everything:
+There are three principles behind the methodology:
 
 - **Cohorts are never pooled.** A cohort is one way of using a platform: platform, model, search
   mode, signed in or not, personalisation and location. A signed-in session may be personalised,
@@ -112,14 +128,14 @@ discoverability-lab init my-experiment --type person --name "Your Name" \
 This writes `my-experiment/experiment.toml`, an empty `observations.csv` and a short
 `COLLECTING.md` guide. Open `experiment.toml` and check:
 
-- the **target**: name, official website, any other official domains and aliases;
-- the **checkpoints**: for example a baseline now and a follow-up in four weeks;
-- the **cohorts**: which platforms you will use, and whether signed in or logged out. Use
-  descriptive labels such as `assistant-a-logged-out`, never account names or email addresses;
-- the **queries**: unbranded queries (describing a need) come first, then branded queries (naming
+- The **target**: name, official website, any other official domains and aliases.
+- The **checkpoints**: for example a baseline now and a follow-up in four weeks.
+- The **cohorts**: which platforms you will use, and whether signed in or logged out. Use
+  descriptive labels such as `assistant-a-logged-out`, never account names or email addresses.
+- The **queries**: unbranded queries (describing a need) come first, then branded queries (naming
   the target), then organic search queries. Shortlist prompts are expanded into one query per
-  size, for example a top 5 and a top 20;
-- the **number of trials** per query. Three or more gives a fairer picture than one.
+  size, for example a top 5 and a top 20.
+- The **number of trials** per query. Three or more gives a fairer picture than one.
 
 Decide all of this before collecting. Changing a query's wording later makes it a different
 query, and `compare` will leave it out.
@@ -262,7 +278,15 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Example data must be synthetic.
 
 ## Author
 
-Created and maintained by [Maulid Rezki](https://maulidrezki.com).
+I'm [Maulid Rezki](https://maulidrezki.com), a Senior Product Manager and AI Product Builder.
+
+I developed AI Discoverability Lab with ChatGPT assisting in research and methodology, and Claude
+Code assisting in software development and testing.
+
+I wanted to make the methodology available to anyone interested in understanding how
+discoverability is changing.
+
+Questions, feedback and contributions are welcome through GitHub.
 
 ## License
 

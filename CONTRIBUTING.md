@@ -1,6 +1,8 @@
 # Contributing
 
-Thank you for helping. AI Discoverability Lab aims to stay small, dependable and easy to audit.
+Thanks for taking a look at this project. I want to keep it small, accessible and easy to
+understand. If you would like to contribute, the guidelines below explain how the project is
+maintained and how changes are reviewed.
 
 ## Ground rules
 

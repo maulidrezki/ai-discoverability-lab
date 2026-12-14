@@ -1,8 +1,9 @@
 # Methodology
 
-This document explains what AI Discoverability Lab measures, how to collect observations
-consistently, and how each metric is calculated. Metric definitions are version 1
-(`metrics_version = 1`).
+This document explains what AI Discoverability Lab measures, how observations should be collected
+and how each metric is calculated. I wanted the methodology to be clear enough for someone else
+to repeat the process and compare their results under equivalent conditions. Metric definitions
+are version 1 (`metrics_version = 1`).
 
 ## 1. SEO, AEO and GEO
 
@@ -34,9 +35,9 @@ may be personalised.
 requested size (for example `U02-n5` and `U02-n20`), so the record always shows exactly what was
 asked. Each query has:
 
-- a **surface**: `ai` for AI answers, `organic` for classic search results;
-- a **category**: `branded` (names the target) or `unbranded` (describes a need);
-- an optional **requested list length** (AI only).
+- A **surface**: `ai` for AI answers, `organic` for classic search results.
+- A **category**: `branded` (names the target) or `unbranded` (describes a need).
+- An optional **requested list length** (AI only).
 
 A query runs against every cohort on its surface, unless the query restricts its cohorts.
 
@@ -206,11 +207,11 @@ aliases differ, or if the schema or metrics versions differ.
 
 These differences are flagged and the affected units are left out of the deltas:
 
-- query wording, requested list length, category or surface changed;
-- a query or cohort exists in only one checkpoint;
-- cohort attributes changed (for example a new model, or signed in instead of logged out);
-- the number of planned trials for a query changed;
-- the organic search depth inspected differs, for the same query and cohort.
+- Query wording, requested list length, category or surface changed.
+- A query or cohort exists in only one checkpoint.
+- Cohort attributes changed (for example a new model, or signed in instead of logged out).
+- The number of planned trials for a query changed.
+- The organic search depth inspected differs, for the same query and cohort.
 
 Some differences are flagged but do not exclude anything: a different experiment ID, a query
 whose cohort list changed (only cohorts planned in both are compared), different rank thresholds
