@@ -1,6 +1,6 @@
 # AI Discoverability Lab
 
-A reproducible open-source framework for measuring how discoverable people, products and
+A reproducible open source framework for measuring how discoverable people, products and
 businesses are across search engines and generative AI platforms.
 
 **Status:** v0.1.0, an early release. You collect observations by hand. The tool checks, scores
