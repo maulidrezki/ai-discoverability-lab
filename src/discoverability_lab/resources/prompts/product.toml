@@ -1,0 +1,69 @@
+# Prompt pack: products (software, apps, physical products).
+# Placeholders: {name} product name, {n} requested shortlist size, plus the variables below.
+# Unbranded prompts come first so that naming the target cannot influence them.
+
+pack = "product"
+description = "Discoverability of a product."
+
+[variables]
+product_category = "Product category in plural form, e.g. 'open-source note-taking apps'"
+use_case = "A job the product does, e.g. 'organising research notes'"
+audience = "Who it is for, e.g. 'graduate students'"
+
+[[prompts]]
+id = "U01"
+surface = "ai"
+category = "unbranded"
+purpose = "Open discovery without a requested list length."
+text = "What are good {product_category} for {audience}?"
+
+[[prompts]]
+id = "U02"
+surface = "ai"
+category = "unbranded"
+shortlist = true
+purpose = "Category shortlist recommendation."
+text = "Recommend {n} {product_category}. List them by name, most relevant first."
+
+[[prompts]]
+id = "U03"
+surface = "ai"
+category = "unbranded"
+shortlist = true
+purpose = "Use-case shortlist recommendation."
+text = "Name {n} tools for {use_case} that suit {audience}. List them by name, most relevant first."
+
+[[prompts]]
+id = "B01"
+surface = "ai"
+category = "branded"
+purpose = "Identity: does the engine know the product?"
+text = "What is {name}?"
+
+[[prompts]]
+id = "B02"
+surface = "ai"
+category = "branded"
+purpose = "Feature and positioning accuracy."
+text = "What are the main features of {name}, and who is it for?"
+
+[[prompts]]
+id = "B03"
+surface = "ai"
+category = "branded"
+purpose = "Official website discovery."
+text = "What is the official website for {name}?"
+
+[[prompts]]
+id = "S01"
+surface = "organic"
+category = "branded"
+purpose = "Organic ranking of the official website for the product name."
+text = "{name}"
+
+[[prompts]]
+id = "S02"
+surface = "organic"
+category = "unbranded"
+purpose = "Organic ranking for a use-case keyword."
+text = "{use_case} tool"

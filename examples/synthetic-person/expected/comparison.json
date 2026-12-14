@@ -1,0 +1,1780 @@
+{
+  "report_type": "comparison",
+  "tool": {
+    "name": "ai-discoverability-lab",
+    "version": "0.1.0"
+  },
+  "schema_version": 1,
+  "metrics_version": 1,
+  "synthetic": true,
+  "target": {
+    "name": "Jordan Example",
+    "type": "person",
+    "official_website": "https://www.jordanexample.example",
+    "official_domains": [
+      "jordanexample.example"
+    ],
+    "aliases": [
+      "J. Example"
+    ]
+  },
+  "baseline": {
+    "checkpoint": {
+      "id": "baseline",
+      "date": "2027-01-05",
+      "label": "Before website changes"
+    },
+    "experiment_id": "synthetic-person-demo",
+    "report": {
+      "file": "baseline.json",
+      "sha256": "bf3687a5759f2f2a39d2f830fbc957149ee9b924885885b8a329e34c970e2f10"
+    }
+  },
+  "followup": {
+    "checkpoint": {
+      "id": "followup",
+      "date": "2027-02-02",
+      "label": "Four weeks after website changes"
+    },
+    "experiment_id": "synthetic-person-demo",
+    "report": {
+      "file": "followup.json",
+      "sha256": "b889d5130a8b4a6933f34869e1d2f8c571217ce82d1342a15bd97c84b2e1106c"
+    }
+  },
+  "compatibility": {
+    "comparable": true,
+    "flags": [
+      {
+        "type": "query_text_changed",
+        "query_id": "U02-n5",
+        "excluded": true,
+        "detail": "wording differs"
+      },
+      {
+        "type": "cohort_changed",
+        "cohort_id": "assistant-b-signed-in",
+        "excluded": true,
+        "detail": "model: 'model-b-2026-11' → 'model-b-2027-01'"
+      },
+      {
+        "type": "search_depth_changed",
+        "query_id": "S02",
+        "cohort_id": "search-engine-c",
+        "excluded": true,
+        "detail": "inspected depths 5, 10 → 10"
+      }
+    ]
+  },
+  "matching": {
+    "matched_planned_trials": 10,
+    "baseline_planned_trials": 24,
+    "followup_planned_trials": 24,
+    "baseline_trials_excluded": 14,
+    "followup_trials_excluded": 14,
+    "baseline_missing_in_matched": 0,
+    "followup_missing_in_matched": 1
+  },
+  "ai_segments": [
+    {
+      "cohort_id": "assistant-a-logged-out",
+      "category": "branded",
+      "requested_list_length": null,
+      "query_ids": [
+        "B01",
+        "B03"
+      ],
+      "counts": {
+        "baseline": {
+          "planned_trials": 4,
+          "observed_trials": 4,
+          "missing_trials": 0,
+          "delivered_responses": 4,
+          "completed_responses": 4,
+          "refusals": 0,
+          "incomplete_responses": 0,
+          "technical_failures": 0,
+          "retries": 1,
+          "fully_fulfilled_responses": 4,
+          "partially_fulfilled_responses": 0,
+          "identified_responses": 4,
+          "ranked_identifications": 0,
+          "unranked_identifications": 4,
+          "accuracy_not_assessed": 0,
+          "planned_queries": 2
+        },
+        "followup": {
+          "planned_trials": 4,
+          "observed_trials": 3,
+          "missing_trials": 1,
+          "delivered_responses": 3,
+          "completed_responses": 3,
+          "refusals": 0,
+          "incomplete_responses": 0,
+          "technical_failures": 0,
+          "retries": 0,
+          "fully_fulfilled_responses": 3,
+          "partially_fulfilled_responses": 0,
+          "identified_responses": 3,
+          "ranked_identifications": 0,
+          "unranked_identifications": 3,
+          "accuracy_not_assessed": 0,
+          "planned_queries": 2
+        }
+      },
+      "metrics": {
+        "discovery.per_planned_trial": {
+          "baseline": {
+            "numerator": 4,
+            "denominator": 4,
+            "denominator_basis": "planned_trials",
+            "value": 1.0
+          },
+          "followup": {
+            "numerator": 3,
+            "denominator": 4,
+            "denominator_basis": "planned_trials",
+            "value": 0.75
+          },
+          "delta_pp": -25.0
+        },
+        "discovery.per_delivered_response": {
+          "baseline": {
+            "numerator": 4,
+            "denominator": 4,
+            "denominator_basis": "delivered_responses",
+            "value": 1.0
+          },
+          "followup": {
+            "numerator": 3,
+            "denominator": 3,
+            "denominator_basis": "delivered_responses",
+            "value": 1.0
+          },
+          "delta_pp": 0.0
+        },
+        "discovery.per_completed_response": {
+          "baseline": {
+            "numerator": 4,
+            "denominator": 4,
+            "denominator_basis": "completed_responses",
+            "value": 1.0
+          },
+          "followup": {
+            "numerator": 3,
+            "denominator": 3,
+            "denominator_basis": "completed_responses",
+            "value": 1.0
+          },
+          "delta_pp": 0.0
+        },
+        "discovery.per_fully_fulfilled_response": {
+          "baseline": {
+            "numerator": 4,
+            "denominator": 4,
+            "denominator_basis": "fully_fulfilled_responses",
+            "value": 1.0
+          },
+          "followup": {
+            "numerator": 3,
+            "denominator": 3,
+            "denominator_basis": "fully_fulfilled_responses",
+            "value": 1.0
+          },
+          "delta_pp": 0.0
+        },
+        "query_discovery.per_planned_query": {
+          "baseline": {
+            "numerator": 2,
+            "denominator": 2,
+            "denominator_basis": "planned_queries",
+            "value": 1.0
+          },
+          "followup": {
+            "numerator": 2,
+            "denominator": 2,
+            "denominator_basis": "planned_queries",
+            "value": 1.0
+          },
+          "delta_pp": 0.0
+        },
+        "query_discovery.per_query_with_delivered_response": {
+          "baseline": {
+            "numerator": 2,
+            "denominator": 2,
+            "denominator_basis": "queries_with_delivered_response",
+            "value": 1.0
+          },
+          "followup": {
+            "numerator": 2,
+            "denominator": 2,
+            "denominator_basis": "queries_with_delivered_response",
+            "value": 1.0
+          },
+          "delta_pp": 0.0
+        },
+        "entity_type.correct": {
+          "baseline": {
+            "numerator": 4,
+            "denominator": 4,
+            "denominator_basis": "completed_responses",
+            "value": 1.0
+          },
+          "followup": {
+            "numerator": 3,
+            "denominator": 3,
+            "denominator_basis": "completed_responses",
+            "value": 1.0
+          },
+          "delta_pp": 0.0
+        },
+        "entity_type.mixed": {
+          "baseline": {
+            "numerator": 0,
+            "denominator": 4,
+            "denominator_basis": "completed_responses",
+            "value": 0.0
+          },
+          "followup": {
+            "numerator": 0,
+            "denominator": 3,
+            "denominator_basis": "completed_responses",
+            "value": 0.0
+          },
+          "delta_pp": 0.0
+        },
+        "entity_type.correct_or_mixed": {
+          "baseline": {
+            "numerator": 4,
+            "denominator": 4,
+            "denominator_basis": "completed_responses",
+            "value": 1.0
+          },
+          "followup": {
+            "numerator": 3,
+            "denominator": 3,
+            "denominator_basis": "completed_responses",
+            "value": 1.0
+          },
+          "delta_pp": 0.0
+        },
+        "entity_type.wrong": {
+          "baseline": {
+            "numerator": 0,
+            "denominator": 4,
+            "denominator_basis": "completed_responses",
+            "value": 0.0
+          },
+          "followup": {
+            "numerator": 0,
+            "denominator": 3,
+            "denominator_basis": "completed_responses",
+            "value": 0.0
+          },
+          "delta_pp": 0.0
+        },
+        "task_fulfilment.full": {
+          "baseline": {
+            "numerator": 4,
+            "denominator": 4,
+            "denominator_basis": "completed_responses",
+            "value": 1.0
+          },
+          "followup": {
+            "numerator": 3,
+            "denominator": 3,
+            "denominator_basis": "completed_responses",
+            "value": 1.0
+          },
+          "delta_pp": 0.0
+        },
+        "task_fulfilment.partial": {
+          "baseline": {
+            "numerator": 0,
+            "denominator": 4,
+            "denominator_basis": "completed_responses",
+            "value": 0.0
+          },
+          "followup": {
+            "numerator": 0,
+            "denominator": 3,
+            "denominator_basis": "completed_responses",
+            "value": 0.0
+          },
+          "delta_pp": 0.0
+        },
+        "task_fulfilment.none": {
+          "baseline": {
+            "numerator": 0,
+            "denominator": 4,
+            "denominator_basis": "completed_responses",
+            "value": 0.0
+          },
+          "followup": {
+            "numerator": 0,
+            "denominator": 3,
+            "denominator_basis": "completed_responses",
+            "value": 0.0
+          },
+          "delta_pp": 0.0
+        },
+        "website_citation.per_completed_response": {
+          "baseline": {
+            "numerator": 3,
+            "denominator": 4,
+            "denominator_basis": "completed_responses",
+            "value": 0.75
+          },
+          "followup": {
+            "numerator": 3,
+            "denominator": 3,
+            "denominator_basis": "completed_responses",
+            "value": 1.0
+          },
+          "delta_pp": 25.0
+        },
+        "website_citation.per_identified_response": {
+          "baseline": {
+            "numerator": 3,
+            "denominator": 4,
+            "denominator_basis": "identified_responses",
+            "value": 0.75
+          },
+          "followup": {
+            "numerator": 3,
+            "denominator": 3,
+            "denominator_basis": "identified_responses",
+            "value": 1.0
+          },
+          "delta_pp": 25.0
+        },
+        "accuracy.accurate": {
+          "baseline": {
+            "numerator": 2,
+            "denominator": 4,
+            "denominator_basis": "identified_assessed_responses",
+            "value": 0.5
+          },
+          "followup": {
+            "numerator": 3,
+            "denominator": 3,
+            "denominator_basis": "identified_assessed_responses",
+            "value": 1.0
+          },
+          "delta_pp": 50.0
+        },
+        "accuracy.partially_accurate": {
+          "baseline": {
+            "numerator": 1,
+            "denominator": 4,
+            "denominator_basis": "identified_assessed_responses",
+            "value": 0.25
+          },
+          "followup": {
+            "numerator": 0,
+            "denominator": 3,
+            "denominator_basis": "identified_assessed_responses",
+            "value": 0.0
+          },
+          "delta_pp": -25.0
+        },
+        "accuracy.inaccurate": {
+          "baseline": {
+            "numerator": 1,
+            "denominator": 4,
+            "denominator_basis": "identified_assessed_responses",
+            "value": 0.25
+          },
+          "followup": {
+            "numerator": 0,
+            "denominator": 3,
+            "denominator_basis": "identified_assessed_responses",
+            "value": 0.0
+          },
+          "delta_pp": -25.0
+        },
+        "coverage.observed": {
+          "baseline": {
+            "numerator": 4,
+            "denominator": 4,
+            "denominator_basis": "planned_trials",
+            "value": 1.0
+          },
+          "followup": {
+            "numerator": 3,
+            "denominator": 4,
+            "denominator_basis": "planned_trials",
+            "value": 0.75
+          },
+          "delta_pp": -25.0
+        },
+        "coverage.delivered": {
+          "baseline": {
+            "numerator": 4,
+            "denominator": 4,
+            "denominator_basis": "planned_trials",
+            "value": 1.0
+          },
+          "followup": {
+            "numerator": 3,
+            "denominator": 4,
+            "denominator_basis": "planned_trials",
+            "value": 0.75
+          },
+          "delta_pp": -25.0
+        },
+        "coverage.completed": {
+          "baseline": {
+            "numerator": 4,
+            "denominator": 4,
+            "denominator_basis": "planned_trials",
+            "value": 1.0
+          },
+          "followup": {
+            "numerator": 3,
+            "denominator": 4,
+            "denominator_basis": "planned_trials",
+            "value": 0.75
+          },
+          "delta_pp": -25.0
+        },
+        "coverage.evidence": {
+          "baseline": {
+            "numerator": 4,
+            "denominator": 4,
+            "denominator_basis": "completed_responses",
+            "value": 1.0
+          },
+          "followup": {
+            "numerator": 3,
+            "denominator": 3,
+            "denominator_basis": "completed_responses",
+            "value": 1.0
+          },
+          "delta_pp": 0.0
+        }
+      }
+    },
+    {
+      "cohort_id": "assistant-a-logged-out",
+      "category": "unbranded",
+      "requested_list_length": 5,
+      "query_ids": [
+        "U03-n5"
+      ],
+      "counts": {
+        "baseline": {
+          "planned_trials": 2,
+          "observed_trials": 2,
+          "missing_trials": 0,
+          "delivered_responses": 2,
+          "completed_responses": 2,
+          "refusals": 0,
+          "incomplete_responses": 0,
+          "technical_failures": 0,
+          "retries": 0,
+          "fully_fulfilled_responses": 2,
+          "partially_fulfilled_responses": 0,
+          "identified_responses": 1,
+          "ranked_identifications": 1,
+          "unranked_identifications": 0,
+          "accuracy_not_assessed": 0,
+          "planned_queries": 1
+        },
+        "followup": {
+          "planned_trials": 2,
+          "observed_trials": 2,
+          "missing_trials": 0,
+          "delivered_responses": 2,
+          "completed_responses": 2,
+          "refusals": 0,
+          "incomplete_responses": 0,
+          "technical_failures": 0,
+          "retries": 0,
+          "fully_fulfilled_responses": 2,
+          "partially_fulfilled_responses": 0,
+          "identified_responses": 2,
+          "ranked_identifications": 2,
+          "unranked_identifications": 0,
+          "accuracy_not_assessed": 0,
+          "planned_queries": 1
+        }
+      },
+      "metrics": {
+        "discovery.per_planned_trial": {
+          "baseline": {
+            "numerator": 1,
+            "denominator": 2,
+            "denominator_basis": "planned_trials",
+            "value": 0.5
+          },
+          "followup": {
+            "numerator": 2,
+            "denominator": 2,
+            "denominator_basis": "planned_trials",
+            "value": 1.0
+          },
+          "delta_pp": 50.0
+        },
+        "discovery.per_delivered_response": {
+          "baseline": {
+            "numerator": 1,
+            "denominator": 2,
+            "denominator_basis": "delivered_responses",
+            "value": 0.5
+          },
+          "followup": {
+            "numerator": 2,
+            "denominator": 2,
+            "denominator_basis": "delivered_responses",
+            "value": 1.0
+          },
+          "delta_pp": 50.0
+        },
+        "discovery.per_completed_response": {
+          "baseline": {
+            "numerator": 1,
+            "denominator": 2,
+            "denominator_basis": "completed_responses",
+            "value": 0.5
+          },
+          "followup": {
+            "numerator": 2,
+            "denominator": 2,
+            "denominator_basis": "completed_responses",
+            "value": 1.0
+          },
+          "delta_pp": 50.0
+        },
+        "discovery.per_fully_fulfilled_response": {
+          "baseline": {
+            "numerator": 1,
+            "denominator": 2,
+            "denominator_basis": "fully_fulfilled_responses",
+            "value": 0.5
+          },
+          "followup": {
+            "numerator": 2,
+            "denominator": 2,
+            "denominator_basis": "fully_fulfilled_responses",
+            "value": 1.0
+          },
+          "delta_pp": 50.0
+        },
+        "query_discovery.per_planned_query": {
+          "baseline": {
+            "numerator": 1,
+            "denominator": 1,
+            "denominator_basis": "planned_queries",
+            "value": 1.0
+          },
+          "followup": {
+            "numerator": 1,
+            "denominator": 1,
+            "denominator_basis": "planned_queries",
+            "value": 1.0
+          },
+          "delta_pp": 0.0
+        },
+        "query_discovery.per_query_with_delivered_response": {
+          "baseline": {
+            "numerator": 1,
+            "denominator": 1,
+            "denominator_basis": "queries_with_delivered_response",
+            "value": 1.0
+          },
+          "followup": {
+            "numerator": 1,
+            "denominator": 1,
+            "denominator_basis": "queries_with_delivered_response",
+            "value": 1.0
+          },
+          "delta_pp": 0.0
+        },
+        "entity_type.correct": {
+          "baseline": {
+            "numerator": 2,
+            "denominator": 2,
+            "denominator_basis": "completed_responses",
+            "value": 1.0
+          },
+          "followup": {
+            "numerator": 2,
+            "denominator": 2,
+            "denominator_basis": "completed_responses",
+            "value": 1.0
+          },
+          "delta_pp": 0.0
+        },
+        "entity_type.mixed": {
+          "baseline": {
+            "numerator": 0,
+            "denominator": 2,
+            "denominator_basis": "completed_responses",
+            "value": 0.0
+          },
+          "followup": {
+            "numerator": 0,
+            "denominator": 2,
+            "denominator_basis": "completed_responses",
+            "value": 0.0
+          },
+          "delta_pp": 0.0
+        },
+        "entity_type.correct_or_mixed": {
+          "baseline": {
+            "numerator": 2,
+            "denominator": 2,
+            "denominator_basis": "completed_responses",
+            "value": 1.0
+          },
+          "followup": {
+            "numerator": 2,
+            "denominator": 2,
+            "denominator_basis": "completed_responses",
+            "value": 1.0
+          },
+          "delta_pp": 0.0
+        },
+        "entity_type.wrong": {
+          "baseline": {
+            "numerator": 0,
+            "denominator": 2,
+            "denominator_basis": "completed_responses",
+            "value": 0.0
+          },
+          "followup": {
+            "numerator": 0,
+            "denominator": 2,
+            "denominator_basis": "completed_responses",
+            "value": 0.0
+          },
+          "delta_pp": 0.0
+        },
+        "task_fulfilment.full": {
+          "baseline": {
+            "numerator": 2,
+            "denominator": 2,
+            "denominator_basis": "completed_responses",
+            "value": 1.0
+          },
+          "followup": {
+            "numerator": 2,
+            "denominator": 2,
+            "denominator_basis": "completed_responses",
+            "value": 1.0
+          },
+          "delta_pp": 0.0
+        },
+        "task_fulfilment.partial": {
+          "baseline": {
+            "numerator": 0,
+            "denominator": 2,
+            "denominator_basis": "completed_responses",
+            "value": 0.0
+          },
+          "followup": {
+            "numerator": 0,
+            "denominator": 2,
+            "denominator_basis": "completed_responses",
+            "value": 0.0
+          },
+          "delta_pp": 0.0
+        },
+        "task_fulfilment.none": {
+          "baseline": {
+            "numerator": 0,
+            "denominator": 2,
+            "denominator_basis": "completed_responses",
+            "value": 0.0
+          },
+          "followup": {
+            "numerator": 0,
+            "denominator": 2,
+            "denominator_basis": "completed_responses",
+            "value": 0.0
+          },
+          "delta_pp": 0.0
+        },
+        "website_citation.per_completed_response": {
+          "baseline": {
+            "numerator": 0,
+            "denominator": 2,
+            "denominator_basis": "completed_responses",
+            "value": 0.0
+          },
+          "followup": {
+            "numerator": 1,
+            "denominator": 2,
+            "denominator_basis": "completed_responses",
+            "value": 0.5
+          },
+          "delta_pp": 50.0
+        },
+        "website_citation.per_identified_response": {
+          "baseline": {
+            "numerator": 0,
+            "denominator": 1,
+            "denominator_basis": "identified_responses",
+            "value": 0.0
+          },
+          "followup": {
+            "numerator": 1,
+            "denominator": 2,
+            "denominator_basis": "identified_responses",
+            "value": 0.5
+          },
+          "delta_pp": 50.0
+        },
+        "accuracy.accurate": {
+          "baseline": {
+            "numerator": 1,
+            "denominator": 1,
+            "denominator_basis": "identified_assessed_responses",
+            "value": 1.0
+          },
+          "followup": {
+            "numerator": 1,
+            "denominator": 2,
+            "denominator_basis": "identified_assessed_responses",
+            "value": 0.5
+          },
+          "delta_pp": -50.0
+        },
+        "accuracy.partially_accurate": {
+          "baseline": {
+            "numerator": 0,
+            "denominator": 1,
+            "denominator_basis": "identified_assessed_responses",
+            "value": 0.0
+          },
+          "followup": {
+            "numerator": 1,
+            "denominator": 2,
+            "denominator_basis": "identified_assessed_responses",
+            "value": 0.5
+          },
+          "delta_pp": 50.0
+        },
+        "accuracy.inaccurate": {
+          "baseline": {
+            "numerator": 0,
+            "denominator": 1,
+            "denominator_basis": "identified_assessed_responses",
+            "value": 0.0
+          },
+          "followup": {
+            "numerator": 0,
+            "denominator": 2,
+            "denominator_basis": "identified_assessed_responses",
+            "value": 0.0
+          },
+          "delta_pp": 0.0
+        },
+        "coverage.observed": {
+          "baseline": {
+            "numerator": 2,
+            "denominator": 2,
+            "denominator_basis": "planned_trials",
+            "value": 1.0
+          },
+          "followup": {
+            "numerator": 2,
+            "denominator": 2,
+            "denominator_basis": "planned_trials",
+            "value": 1.0
+          },
+          "delta_pp": 0.0
+        },
+        "coverage.delivered": {
+          "baseline": {
+            "numerator": 2,
+            "denominator": 2,
+            "denominator_basis": "planned_trials",
+            "value": 1.0
+          },
+          "followup": {
+            "numerator": 2,
+            "denominator": 2,
+            "denominator_basis": "planned_trials",
+            "value": 1.0
+          },
+          "delta_pp": 0.0
+        },
+        "coverage.completed": {
+          "baseline": {
+            "numerator": 2,
+            "denominator": 2,
+            "denominator_basis": "planned_trials",
+            "value": 1.0
+          },
+          "followup": {
+            "numerator": 2,
+            "denominator": 2,
+            "denominator_basis": "planned_trials",
+            "value": 1.0
+          },
+          "delta_pp": 0.0
+        },
+        "coverage.evidence": {
+          "baseline": {
+            "numerator": 2,
+            "denominator": 2,
+            "denominator_basis": "completed_responses",
+            "value": 1.0
+          },
+          "followup": {
+            "numerator": 2,
+            "denominator": 2,
+            "denominator_basis": "completed_responses",
+            "value": 1.0
+          },
+          "delta_pp": 0.0
+        },
+        "list_length.exact": {
+          "baseline": {
+            "numerator": 2,
+            "denominator": 2,
+            "denominator_basis": "completed_list_responses",
+            "value": 1.0
+          },
+          "followup": {
+            "numerator": 2,
+            "denominator": 2,
+            "denominator_basis": "completed_list_responses",
+            "value": 1.0
+          },
+          "delta_pp": 0.0
+        },
+        "list_length.longer": {
+          "baseline": {
+            "numerator": 0,
+            "denominator": 2,
+            "denominator_basis": "completed_list_responses",
+            "value": 0.0
+          },
+          "followup": {
+            "numerator": 0,
+            "denominator": 2,
+            "denominator_basis": "completed_list_responses",
+            "value": 0.0
+          },
+          "delta_pp": 0.0
+        },
+        "list_length.shorter": {
+          "baseline": {
+            "numerator": 0,
+            "denominator": 2,
+            "denominator_basis": "completed_list_responses",
+            "value": 0.0
+          },
+          "followup": {
+            "numerator": 0,
+            "denominator": 2,
+            "denominator_basis": "completed_list_responses",
+            "value": 0.0
+          },
+          "delta_pp": 0.0
+        },
+        "rank_coverage": {
+          "baseline": {
+            "numerator": 1,
+            "denominator": 1,
+            "denominator_basis": "identified_responses",
+            "value": 1.0
+          },
+          "followup": {
+            "numerator": 2,
+            "denominator": 2,
+            "denominator_basis": "identified_responses",
+            "value": 1.0
+          },
+          "delta_pp": 0.0
+        },
+        "top_k.3.per_completed_response": {
+          "baseline": {
+            "numerator": 0,
+            "denominator": 2,
+            "denominator_basis": "completed_responses",
+            "value": 0.0
+          },
+          "followup": {
+            "numerator": 1,
+            "denominator": 2,
+            "denominator_basis": "completed_responses",
+            "value": 0.5
+          },
+          "delta_pp": 50.0
+        },
+        "top_k.3.per_fully_fulfilled_response": {
+          "baseline": {
+            "numerator": 0,
+            "denominator": 2,
+            "denominator_basis": "fully_fulfilled_responses",
+            "value": 0.0
+          },
+          "followup": {
+            "numerator": 1,
+            "denominator": 2,
+            "denominator_basis": "fully_fulfilled_responses",
+            "value": 0.5
+          },
+          "delta_pp": 50.0
+        },
+        "top_k.5.per_completed_response": {
+          "baseline": {
+            "numerator": 1,
+            "denominator": 2,
+            "denominator_basis": "completed_responses",
+            "value": 0.5
+          },
+          "followup": {
+            "numerator": 2,
+            "denominator": 2,
+            "denominator_basis": "completed_responses",
+            "value": 1.0
+          },
+          "delta_pp": 50.0
+        },
+        "top_k.5.per_fully_fulfilled_response": {
+          "baseline": {
+            "numerator": 1,
+            "denominator": 2,
+            "denominator_basis": "fully_fulfilled_responses",
+            "value": 0.5
+          },
+          "followup": {
+            "numerator": 2,
+            "denominator": 2,
+            "denominator_basis": "fully_fulfilled_responses",
+            "value": 1.0
+          },
+          "delta_pp": 50.0
+        },
+        "within_requested_shortlist": {
+          "baseline": {
+            "numerator": 1,
+            "denominator": 2,
+            "denominator_basis": "completed_responses",
+            "value": 0.5
+          },
+          "followup": {
+            "numerator": 2,
+            "denominator": 2,
+            "denominator_basis": "completed_responses",
+            "value": 1.0
+          },
+          "delta_pp": 50.0
+        }
+      }
+    },
+    {
+      "cohort_id": "assistant-a-logged-out",
+      "category": "unbranded",
+      "requested_list_length": 20,
+      "query_ids": [
+        "U03-n20"
+      ],
+      "counts": {
+        "baseline": {
+          "planned_trials": 2,
+          "observed_trials": 2,
+          "missing_trials": 0,
+          "delivered_responses": 2,
+          "completed_responses": 2,
+          "refusals": 0,
+          "incomplete_responses": 0,
+          "technical_failures": 0,
+          "retries": 0,
+          "fully_fulfilled_responses": 0,
+          "partially_fulfilled_responses": 1,
+          "identified_responses": 1,
+          "ranked_identifications": 1,
+          "unranked_identifications": 0,
+          "accuracy_not_assessed": 0,
+          "planned_queries": 1
+        },
+        "followup": {
+          "planned_trials": 2,
+          "observed_trials": 2,
+          "missing_trials": 0,
+          "delivered_responses": 2,
+          "completed_responses": 2,
+          "refusals": 0,
+          "incomplete_responses": 0,
+          "technical_failures": 0,
+          "retries": 0,
+          "fully_fulfilled_responses": 1,
+          "partially_fulfilled_responses": 0,
+          "identified_responses": 1,
+          "ranked_identifications": 1,
+          "unranked_identifications": 0,
+          "accuracy_not_assessed": 0,
+          "planned_queries": 1
+        }
+      },
+      "metrics": {
+        "discovery.per_planned_trial": {
+          "baseline": {
+            "numerator": 1,
+            "denominator": 2,
+            "denominator_basis": "planned_trials",
+            "value": 0.5
+          },
+          "followup": {
+            "numerator": 1,
+            "denominator": 2,
+            "denominator_basis": "planned_trials",
+            "value": 0.5
+          },
+          "delta_pp": 0.0
+        },
+        "discovery.per_delivered_response": {
+          "baseline": {
+            "numerator": 1,
+            "denominator": 2,
+            "denominator_basis": "delivered_responses",
+            "value": 0.5
+          },
+          "followup": {
+            "numerator": 1,
+            "denominator": 2,
+            "denominator_basis": "delivered_responses",
+            "value": 0.5
+          },
+          "delta_pp": 0.0
+        },
+        "discovery.per_completed_response": {
+          "baseline": {
+            "numerator": 1,
+            "denominator": 2,
+            "denominator_basis": "completed_responses",
+            "value": 0.5
+          },
+          "followup": {
+            "numerator": 1,
+            "denominator": 2,
+            "denominator_basis": "completed_responses",
+            "value": 0.5
+          },
+          "delta_pp": 0.0
+        },
+        "discovery.per_fully_fulfilled_response": {
+          "baseline": {
+            "numerator": 0,
+            "denominator": 0,
+            "denominator_basis": "fully_fulfilled_responses",
+            "value": null,
+            "undefined_reason": "zero_denominator"
+          },
+          "followup": {
+            "numerator": 1,
+            "denominator": 1,
+            "denominator_basis": "fully_fulfilled_responses",
+            "value": 1.0
+          },
+          "delta_pp": null
+        },
+        "query_discovery.per_planned_query": {
+          "baseline": {
+            "numerator": 1,
+            "denominator": 1,
+            "denominator_basis": "planned_queries",
+            "value": 1.0
+          },
+          "followup": {
+            "numerator": 1,
+            "denominator": 1,
+            "denominator_basis": "planned_queries",
+            "value": 1.0
+          },
+          "delta_pp": 0.0
+        },
+        "query_discovery.per_query_with_delivered_response": {
+          "baseline": {
+            "numerator": 1,
+            "denominator": 1,
+            "denominator_basis": "queries_with_delivered_response",
+            "value": 1.0
+          },
+          "followup": {
+            "numerator": 1,
+            "denominator": 1,
+            "denominator_basis": "queries_with_delivered_response",
+            "value": 1.0
+          },
+          "delta_pp": 0.0
+        },
+        "entity_type.correct": {
+          "baseline": {
+            "numerator": 1,
+            "denominator": 2,
+            "denominator_basis": "completed_responses",
+            "value": 0.5
+          },
+          "followup": {
+            "numerator": 1,
+            "denominator": 2,
+            "denominator_basis": "completed_responses",
+            "value": 0.5
+          },
+          "delta_pp": 0.0
+        },
+        "entity_type.mixed": {
+          "baseline": {
+            "numerator": 0,
+            "denominator": 2,
+            "denominator_basis": "completed_responses",
+            "value": 0.0
+          },
+          "followup": {
+            "numerator": 0,
+            "denominator": 2,
+            "denominator_basis": "completed_responses",
+            "value": 0.0
+          },
+          "delta_pp": 0.0
+        },
+        "entity_type.correct_or_mixed": {
+          "baseline": {
+            "numerator": 1,
+            "denominator": 2,
+            "denominator_basis": "completed_responses",
+            "value": 0.5
+          },
+          "followup": {
+            "numerator": 1,
+            "denominator": 2,
+            "denominator_basis": "completed_responses",
+            "value": 0.5
+          },
+          "delta_pp": 0.0
+        },
+        "entity_type.wrong": {
+          "baseline": {
+            "numerator": 1,
+            "denominator": 2,
+            "denominator_basis": "completed_responses",
+            "value": 0.5
+          },
+          "followup": {
+            "numerator": 1,
+            "denominator": 2,
+            "denominator_basis": "completed_responses",
+            "value": 0.5
+          },
+          "delta_pp": 0.0
+        },
+        "task_fulfilment.full": {
+          "baseline": {
+            "numerator": 0,
+            "denominator": 2,
+            "denominator_basis": "completed_responses",
+            "value": 0.0
+          },
+          "followup": {
+            "numerator": 1,
+            "denominator": 2,
+            "denominator_basis": "completed_responses",
+            "value": 0.5
+          },
+          "delta_pp": 50.0
+        },
+        "task_fulfilment.partial": {
+          "baseline": {
+            "numerator": 1,
+            "denominator": 2,
+            "denominator_basis": "completed_responses",
+            "value": 0.5
+          },
+          "followup": {
+            "numerator": 0,
+            "denominator": 2,
+            "denominator_basis": "completed_responses",
+            "value": 0.0
+          },
+          "delta_pp": -50.0
+        },
+        "task_fulfilment.none": {
+          "baseline": {
+            "numerator": 1,
+            "denominator": 2,
+            "denominator_basis": "completed_responses",
+            "value": 0.5
+          },
+          "followup": {
+            "numerator": 1,
+            "denominator": 2,
+            "denominator_basis": "completed_responses",
+            "value": 0.5
+          },
+          "delta_pp": 0.0
+        },
+        "website_citation.per_completed_response": {
+          "baseline": {
+            "numerator": 1,
+            "denominator": 2,
+            "denominator_basis": "completed_responses",
+            "value": 0.5
+          },
+          "followup": {
+            "numerator": 1,
+            "denominator": 2,
+            "denominator_basis": "completed_responses",
+            "value": 0.5
+          },
+          "delta_pp": 0.0
+        },
+        "website_citation.per_identified_response": {
+          "baseline": {
+            "numerator": 1,
+            "denominator": 1,
+            "denominator_basis": "identified_responses",
+            "value": 1.0
+          },
+          "followup": {
+            "numerator": 1,
+            "denominator": 1,
+            "denominator_basis": "identified_responses",
+            "value": 1.0
+          },
+          "delta_pp": 0.0
+        },
+        "accuracy.accurate": {
+          "baseline": {
+            "numerator": 1,
+            "denominator": 1,
+            "denominator_basis": "identified_assessed_responses",
+            "value": 1.0
+          },
+          "followup": {
+            "numerator": 1,
+            "denominator": 1,
+            "denominator_basis": "identified_assessed_responses",
+            "value": 1.0
+          },
+          "delta_pp": 0.0
+        },
+        "accuracy.partially_accurate": {
+          "baseline": {
+            "numerator": 0,
+            "denominator": 1,
+            "denominator_basis": "identified_assessed_responses",
+            "value": 0.0
+          },
+          "followup": {
+            "numerator": 0,
+            "denominator": 1,
+            "denominator_basis": "identified_assessed_responses",
+            "value": 0.0
+          },
+          "delta_pp": 0.0
+        },
+        "accuracy.inaccurate": {
+          "baseline": {
+            "numerator": 0,
+            "denominator": 1,
+            "denominator_basis": "identified_assessed_responses",
+            "value": 0.0
+          },
+          "followup": {
+            "numerator": 0,
+            "denominator": 1,
+            "denominator_basis": "identified_assessed_responses",
+            "value": 0.0
+          },
+          "delta_pp": 0.0
+        },
+        "coverage.observed": {
+          "baseline": {
+            "numerator": 2,
+            "denominator": 2,
+            "denominator_basis": "planned_trials",
+            "value": 1.0
+          },
+          "followup": {
+            "numerator": 2,
+            "denominator": 2,
+            "denominator_basis": "planned_trials",
+            "value": 1.0
+          },
+          "delta_pp": 0.0
+        },
+        "coverage.delivered": {
+          "baseline": {
+            "numerator": 2,
+            "denominator": 2,
+            "denominator_basis": "planned_trials",
+            "value": 1.0
+          },
+          "followup": {
+            "numerator": 2,
+            "denominator": 2,
+            "denominator_basis": "planned_trials",
+            "value": 1.0
+          },
+          "delta_pp": 0.0
+        },
+        "coverage.completed": {
+          "baseline": {
+            "numerator": 2,
+            "denominator": 2,
+            "denominator_basis": "planned_trials",
+            "value": 1.0
+          },
+          "followup": {
+            "numerator": 2,
+            "denominator": 2,
+            "denominator_basis": "planned_trials",
+            "value": 1.0
+          },
+          "delta_pp": 0.0
+        },
+        "coverage.evidence": {
+          "baseline": {
+            "numerator": 2,
+            "denominator": 2,
+            "denominator_basis": "completed_responses",
+            "value": 1.0
+          },
+          "followup": {
+            "numerator": 2,
+            "denominator": 2,
+            "denominator_basis": "completed_responses",
+            "value": 1.0
+          },
+          "delta_pp": 0.0
+        },
+        "list_length.exact": {
+          "baseline": {
+            "numerator": 1,
+            "denominator": 2,
+            "denominator_basis": "completed_list_responses",
+            "value": 0.5
+          },
+          "followup": {
+            "numerator": 1,
+            "denominator": 2,
+            "denominator_basis": "completed_list_responses",
+            "value": 0.5
+          },
+          "delta_pp": 0.0
+        },
+        "list_length.longer": {
+          "baseline": {
+            "numerator": 0,
+            "denominator": 2,
+            "denominator_basis": "completed_list_responses",
+            "value": 0.0
+          },
+          "followup": {
+            "numerator": 0,
+            "denominator": 2,
+            "denominator_basis": "completed_list_responses",
+            "value": 0.0
+          },
+          "delta_pp": 0.0
+        },
+        "list_length.shorter": {
+          "baseline": {
+            "numerator": 1,
+            "denominator": 2,
+            "denominator_basis": "completed_list_responses",
+            "value": 0.5
+          },
+          "followup": {
+            "numerator": 1,
+            "denominator": 2,
+            "denominator_basis": "completed_list_responses",
+            "value": 0.5
+          },
+          "delta_pp": 0.0
+        },
+        "rank_coverage": {
+          "baseline": {
+            "numerator": 1,
+            "denominator": 1,
+            "denominator_basis": "identified_responses",
+            "value": 1.0
+          },
+          "followup": {
+            "numerator": 1,
+            "denominator": 1,
+            "denominator_basis": "identified_responses",
+            "value": 1.0
+          },
+          "delta_pp": 0.0
+        },
+        "top_k.3.per_completed_response": {
+          "baseline": {
+            "numerator": 0,
+            "denominator": 2,
+            "denominator_basis": "completed_responses",
+            "value": 0.0
+          },
+          "followup": {
+            "numerator": 0,
+            "denominator": 2,
+            "denominator_basis": "completed_responses",
+            "value": 0.0
+          },
+          "delta_pp": 0.0
+        },
+        "top_k.3.per_fully_fulfilled_response": {
+          "baseline": {
+            "numerator": 0,
+            "denominator": 0,
+            "denominator_basis": "fully_fulfilled_responses",
+            "value": null,
+            "undefined_reason": "zero_denominator"
+          },
+          "followup": {
+            "numerator": 0,
+            "denominator": 1,
+            "denominator_basis": "fully_fulfilled_responses",
+            "value": 0.0
+          },
+          "delta_pp": null
+        },
+        "top_k.5.per_completed_response": {
+          "baseline": {
+            "numerator": 0,
+            "denominator": 2,
+            "denominator_basis": "completed_responses",
+            "value": 0.0
+          },
+          "followup": {
+            "numerator": 0,
+            "denominator": 2,
+            "denominator_basis": "completed_responses",
+            "value": 0.0
+          },
+          "delta_pp": 0.0
+        },
+        "top_k.5.per_fully_fulfilled_response": {
+          "baseline": {
+            "numerator": 0,
+            "denominator": 0,
+            "denominator_basis": "fully_fulfilled_responses",
+            "value": null,
+            "undefined_reason": "zero_denominator"
+          },
+          "followup": {
+            "numerator": 0,
+            "denominator": 1,
+            "denominator_basis": "fully_fulfilled_responses",
+            "value": 0.0
+          },
+          "delta_pp": null
+        },
+        "top_k.10.per_completed_response": {
+          "baseline": {
+            "numerator": 1,
+            "denominator": 2,
+            "denominator_basis": "completed_responses",
+            "value": 0.5
+          },
+          "followup": {
+            "numerator": 1,
+            "denominator": 2,
+            "denominator_basis": "completed_responses",
+            "value": 0.5
+          },
+          "delta_pp": 0.0
+        },
+        "top_k.10.per_fully_fulfilled_response": {
+          "baseline": {
+            "numerator": 0,
+            "denominator": 0,
+            "denominator_basis": "fully_fulfilled_responses",
+            "value": null,
+            "undefined_reason": "zero_denominator"
+          },
+          "followup": {
+            "numerator": 1,
+            "denominator": 1,
+            "denominator_basis": "fully_fulfilled_responses",
+            "value": 1.0
+          },
+          "delta_pp": null
+        },
+        "top_k.20.per_completed_response": {
+          "baseline": {
+            "numerator": 1,
+            "denominator": 2,
+            "denominator_basis": "completed_responses",
+            "value": 0.5
+          },
+          "followup": {
+            "numerator": 1,
+            "denominator": 2,
+            "denominator_basis": "completed_responses",
+            "value": 0.5
+          },
+          "delta_pp": 0.0
+        },
+        "top_k.20.per_fully_fulfilled_response": {
+          "baseline": {
+            "numerator": 0,
+            "denominator": 0,
+            "denominator_basis": "fully_fulfilled_responses",
+            "value": null,
+            "undefined_reason": "zero_denominator"
+          },
+          "followup": {
+            "numerator": 1,
+            "denominator": 1,
+            "denominator_basis": "fully_fulfilled_responses",
+            "value": 1.0
+          },
+          "delta_pp": null
+        },
+        "within_requested_shortlist": {
+          "baseline": {
+            "numerator": 1,
+            "denominator": 2,
+            "denominator_basis": "completed_responses",
+            "value": 0.5
+          },
+          "followup": {
+            "numerator": 1,
+            "denominator": 2,
+            "denominator_basis": "completed_responses",
+            "value": 0.5
+          },
+          "delta_pp": 0.0
+        }
+      }
+    }
+  ],
+  "organic_segments": [
+    {
+      "cohort_id": "search-engine-c",
+      "category": "branded",
+      "requested_list_length": null,
+      "query_ids": [
+        "S01"
+      ],
+      "counts": {
+        "baseline": {
+          "planned_trials": 2,
+          "observed_trials": 2,
+          "missing_trials": 0,
+          "completed_observations": 2,
+          "results_unavailable": 0,
+          "found_within_depth": 2,
+          "not_found_within_depth": 0,
+          "retries": 0
+        },
+        "followup": {
+          "planned_trials": 2,
+          "observed_trials": 2,
+          "missing_trials": 0,
+          "completed_observations": 2,
+          "results_unavailable": 0,
+          "found_within_depth": 2,
+          "not_found_within_depth": 0,
+          "retries": 0
+        }
+      },
+      "metrics": {
+        "found.per_completed_observation": {
+          "baseline": {
+            "numerator": 2,
+            "denominator": 2,
+            "denominator_basis": "completed_observations",
+            "value": 1.0
+          },
+          "followup": {
+            "numerator": 2,
+            "denominator": 2,
+            "denominator_basis": "completed_observations",
+            "value": 1.0
+          },
+          "delta_pp": 0.0
+        },
+        "found.per_planned_trial": {
+          "baseline": {
+            "numerator": 2,
+            "denominator": 2,
+            "denominator_basis": "planned_trials",
+            "value": 1.0
+          },
+          "followup": {
+            "numerator": 2,
+            "denominator": 2,
+            "denominator_basis": "planned_trials",
+            "value": 1.0
+          },
+          "delta_pp": 0.0
+        },
+        "top_k.3.per_eligible_observation": {
+          "baseline": {
+            "numerator": 2,
+            "denominator": 2,
+            "denominator_basis": "eligible_observations",
+            "value": 1.0
+          },
+          "followup": {
+            "numerator": 2,
+            "denominator": 2,
+            "denominator_basis": "eligible_observations",
+            "value": 1.0
+          },
+          "delta_pp": 0.0
+        },
+        "top_k.3.eligibility_coverage": {
+          "baseline": {
+            "numerator": 2,
+            "denominator": 2,
+            "denominator_basis": "completed_observations",
+            "value": 1.0
+          },
+          "followup": {
+            "numerator": 2,
+            "denominator": 2,
+            "denominator_basis": "completed_observations",
+            "value": 1.0
+          },
+          "delta_pp": 0.0
+        },
+        "top_k.5.per_eligible_observation": {
+          "baseline": {
+            "numerator": 2,
+            "denominator": 2,
+            "denominator_basis": "eligible_observations",
+            "value": 1.0
+          },
+          "followup": {
+            "numerator": 2,
+            "denominator": 2,
+            "denominator_basis": "eligible_observations",
+            "value": 1.0
+          },
+          "delta_pp": 0.0
+        },
+        "top_k.5.eligibility_coverage": {
+          "baseline": {
+            "numerator": 2,
+            "denominator": 2,
+            "denominator_basis": "completed_observations",
+            "value": 1.0
+          },
+          "followup": {
+            "numerator": 2,
+            "denominator": 2,
+            "denominator_basis": "completed_observations",
+            "value": 1.0
+          },
+          "delta_pp": 0.0
+        },
+        "top_k.10.per_eligible_observation": {
+          "baseline": {
+            "numerator": 2,
+            "denominator": 2,
+            "denominator_basis": "eligible_observations",
+            "value": 1.0
+          },
+          "followup": {
+            "numerator": 2,
+            "denominator": 2,
+            "denominator_basis": "eligible_observations",
+            "value": 1.0
+          },
+          "delta_pp": 0.0
+        },
+        "top_k.10.eligibility_coverage": {
+          "baseline": {
+            "numerator": 2,
+            "denominator": 2,
+            "denominator_basis": "completed_observations",
+            "value": 1.0
+          },
+          "followup": {
+            "numerator": 2,
+            "denominator": 2,
+            "denominator_basis": "completed_observations",
+            "value": 1.0
+          },
+          "delta_pp": 0.0
+        },
+        "top_k.20.per_eligible_observation": {
+          "baseline": {
+            "numerator": 2,
+            "denominator": 2,
+            "denominator_basis": "eligible_observations",
+            "value": 1.0
+          },
+          "followup": {
+            "numerator": 2,
+            "denominator": 2,
+            "denominator_basis": "eligible_observations",
+            "value": 1.0
+          },
+          "delta_pp": 0.0
+        },
+        "top_k.20.eligibility_coverage": {
+          "baseline": {
+            "numerator": 2,
+            "denominator": 2,
+            "denominator_basis": "completed_observations",
+            "value": 1.0
+          },
+          "followup": {
+            "numerator": 2,
+            "denominator": 2,
+            "denominator_basis": "completed_observations",
+            "value": 1.0
+          },
+          "delta_pp": 0.0
+        },
+        "coverage.observed": {
+          "baseline": {
+            "numerator": 2,
+            "denominator": 2,
+            "denominator_basis": "planned_trials",
+            "value": 1.0
+          },
+          "followup": {
+            "numerator": 2,
+            "denominator": 2,
+            "denominator_basis": "planned_trials",
+            "value": 1.0
+          },
+          "delta_pp": 0.0
+        },
+        "coverage.completed": {
+          "baseline": {
+            "numerator": 2,
+            "denominator": 2,
+            "denominator_basis": "planned_trials",
+            "value": 1.0
+          },
+          "followup": {
+            "numerator": 2,
+            "denominator": 2,
+            "denominator_basis": "planned_trials",
+            "value": 1.0
+          },
+          "delta_pp": 0.0
+        },
+        "coverage.evidence": {
+          "baseline": {
+            "numerator": 2,
+            "denominator": 2,
+            "denominator_basis": "completed_observations",
+            "value": 1.0
+          },
+          "followup": {
+            "numerator": 2,
+            "denominator": 2,
+            "denominator_basis": "completed_observations",
+            "value": 1.0
+          },
+          "delta_pp": 0.0
+        }
+      }
+    }
+  ],
+  "disclaimer": "These figures describe what was observed in the recorded trials only. They do not measure professional competence or quality, do not guarantee future AI recommendations or search rankings, and do not show that any change caused an improvement. Small samples, model non-determinism, location, time and personalisation all limit how far results generalise. Percentage-point changes are associations between checkpoints, not evidence that any intervention caused them."
+}

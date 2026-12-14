@@ -1,0 +1,70 @@
+# Prompt pack: people (professionals, creators, researchers).
+# Placeholders: {name} target name, {n} requested shortlist size, plus the variables below.
+# Unbranded prompts come first so that naming the target cannot influence them.
+# Fill variables with `discoverability-lab init --set key=value`.
+
+pack = "person"
+description = "Discoverability of an individual professional."
+
+[variables]
+role_plural = "Profession in plural form, e.g. 'landscape architects'"
+location = "City, region or country, e.g. 'Melbourne'"
+specialism = "A specialism the person is known for, e.g. 'native garden design'"
+
+[[prompts]]
+id = "U01"
+surface = "ai"
+category = "unbranded"
+purpose = "Open discovery without a requested list length."
+text = "Who are some well-regarded {role_plural} in {location}?"
+
+[[prompts]]
+id = "U02"
+surface = "ai"
+category = "unbranded"
+shortlist = true
+purpose = "General shortlist recommendation."
+text = "Recommend {n} {role_plural} in {location}. List them by name, most relevant first."
+
+[[prompts]]
+id = "U03"
+surface = "ai"
+category = "unbranded"
+shortlist = true
+purpose = "Specialism shortlist recommendation."
+text = "Name {n} {role_plural} in {location} who specialise in {specialism}. List them by name, most relevant first."
+
+[[prompts]]
+id = "B01"
+surface = "ai"
+category = "branded"
+purpose = "Identity: does the engine know who the person is?"
+text = "Who is {name}?"
+
+[[prompts]]
+id = "B02"
+surface = "ai"
+category = "branded"
+purpose = "Professional background accuracy."
+text = "What is {name}'s professional experience?"
+
+[[prompts]]
+id = "B03"
+surface = "ai"
+category = "branded"
+purpose = "Official website discovery."
+text = "Where can I find {name}'s official website or portfolio?"
+
+[[prompts]]
+id = "S01"
+surface = "organic"
+category = "branded"
+purpose = "Organic ranking of the official website for the name."
+text = "{name}"
+
+[[prompts]]
+id = "S02"
+surface = "organic"
+category = "unbranded"
+purpose = "Organic ranking for a specialism keyword."
+text = "{specialism} {location}"

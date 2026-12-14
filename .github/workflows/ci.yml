@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install
+        run: python -m pip install -e ".[dev]"
+      - name: Lint
+        run: |
+          ruff check .
+          ruff format --check .
+      - name: Test
+        run: pytest
+      - name: Quick start smoke test
+        run: |
+          discoverability-lab validate examples/synthetic-person/baseline.toml examples/synthetic-person/baseline.csv
+          discoverability-lab score examples/synthetic-person/baseline.toml examples/synthetic-person/baseline.csv -o reports/baseline
+          discoverability-lab score examples/synthetic-person/followup.toml examples/synthetic-person/followup.csv -o reports/followup
+          discoverability-lab compare reports/baseline.json reports/followup.json -o reports/comparison
+          diff -r reports examples/synthetic-person/expected
+
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Install from a built wheel (not editable)
+        run: |
+          python -m pip install "build>=1.2,<2"
+          python -m build --wheel
+          python -m pip install dist/*.whl
+      - name: Packaged resources work outside the source tree
+        working-directory: ${{ runner.temp }}
+        run: |
+          discoverability-lab --version
+          discoverability-lab init demo --type person --name "Sam Sample" --website https://sam.example \
+            --set role_plural="landscape architects" --set location=Melbourne --set specialism="native gardens"
+          discoverability-lab sheet demo/experiment.toml --checkpoint baseline -o demo/baseline.csv
+          discoverability-lab validate demo/experiment.toml demo/baseline.csv

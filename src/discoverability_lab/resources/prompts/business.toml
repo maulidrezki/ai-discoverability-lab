@@ -1,0 +1,69 @@
+# Prompt pack: businesses (local services, firms, organisations).
+# Placeholders: {name} business name, {n} requested shortlist size, plus the variables below.
+# Unbranded prompts come first so that naming the target cannot influence them.
+
+pack = "business"
+description = "Discoverability of a business."
+
+[variables]
+business_category = "Business category in plural form, e.g. 'independent bakeries'"
+location = "City, suburb or region, e.g. 'Fitzroy, Melbourne'"
+service = "A service the business offers, e.g. 'custom wedding cakes'"
+
+[[prompts]]
+id = "U01"
+surface = "ai"
+category = "unbranded"
+purpose = "Open discovery without a requested list length."
+text = "Where can I find good {business_category} in {location}?"
+
+[[prompts]]
+id = "U02"
+surface = "ai"
+category = "unbranded"
+shortlist = true
+purpose = "Category shortlist recommendation."
+text = "Recommend {n} {business_category} in {location}. List them by name, most relevant first."
+
+[[prompts]]
+id = "U03"
+surface = "ai"
+category = "unbranded"
+shortlist = true
+purpose = "Service shortlist recommendation."
+text = "Name {n} businesses in {location} that offer {service}. List them by name, most relevant first."
+
+[[prompts]]
+id = "B01"
+surface = "ai"
+category = "branded"
+purpose = "Identity: does the engine know the business?"
+text = "What is {name}?"
+
+[[prompts]]
+id = "B02"
+surface = "ai"
+category = "branded"
+purpose = "Factual accuracy: location, services, opening details."
+text = "Where is {name} located, and what services does it offer?"
+
+[[prompts]]
+id = "B03"
+surface = "ai"
+category = "branded"
+purpose = "Official website discovery."
+text = "What is the official website for {name}?"
+
+[[prompts]]
+id = "S01"
+surface = "organic"
+category = "branded"
+purpose = "Organic ranking of the official website for the business name."
+text = "{name}"
+
+[[prompts]]
+id = "S02"
+surface = "organic"
+category = "unbranded"
+purpose = "Organic ranking for a service keyword."
+text = "{service} {location}"

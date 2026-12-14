@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.tox/
+.coverage
+htmlcov/
+
+# Generated reports (the committed golden outputs live in examples/*/expected/)
+reports/
+
+# Real research material must never be committed
+evidence/
+private/
+*.local.*
+.env
+.env.*
+# Default folder name used in the README walkthrough: keep real experiments out of Git
+my-experiment/
+
+# OS and editor files
+.DS_Store
+.idea/
+.vscode/
+*.swp
+Thumbs.db

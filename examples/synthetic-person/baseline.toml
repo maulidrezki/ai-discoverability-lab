@@ -1,0 +1,106 @@
+# SYNTHETIC EXAMPLE. Every name, website, platform and result in this folder is fictional.
+# "Jordan Example" is not a real person. "Assistant A", "Assistant B" and "Search Engine C"
+# are not real platforms. The .example domain is reserved and never resolves (RFC 2606).
+
+schema_version = 1
+
+[experiment]
+id = "synthetic-person-demo"
+title = "Synthetic demo: discoverability of a fictional landscape architect"
+synthetic = true
+
+[target]
+name = "Jordan Example"
+type = "person"
+official_website = "https://www.jordanexample.example"
+official_domains = []
+aliases = ["J. Example"]
+
+[[checkpoints]]
+id = "baseline"
+date = 2027-01-05
+label = "Before website changes"
+
+[[checkpoints]]
+id = "followup"
+date = 2027-02-02
+label = "Four weeks after website changes"
+
+[plan]
+trials_per_query = 2
+rank_thresholds = [3, 5, 10, 20]
+
+[[cohorts]]
+id = "assistant-a-logged-out"
+surface = "ai"
+platform = "Assistant A"
+model = "model-a-2026-12"
+search_mode = "web search on"
+authentication = "unauthenticated"
+personalisation = "off"
+geography = "AU-VIC"
+
+[[cohorts]]
+id = "assistant-b-signed-in"
+surface = "ai"
+platform = "Assistant B"
+model = "model-b-2026-11"
+search_mode = "web search on"
+authentication = "authenticated"
+personalisation = "unknown"
+geography = "AU-VIC"
+
+[[cohorts]]
+id = "search-engine-c"
+surface = "organic"
+platform = "Search Engine C"
+model = "not applicable"
+search_mode = "organic web results"
+authentication = "unauthenticated"
+personalisation = "off"
+geography = "AU-VIC"
+
+[[queries]]
+id = "B01"
+surface = "ai"
+category = "branded"
+text = "Who is Jordan Example?"
+
+[[queries]]
+id = "B03"
+surface = "ai"
+category = "branded"
+text = "Where can I find Jordan Example's official website or portfolio?"
+
+[[queries]]
+id = "U03-n5"
+surface = "ai"
+category = "unbranded"
+text = "Name 5 landscape architects in Melbourne who specialise in native garden design. List them by name, most relevant first."
+requested_list_length = 5
+
+[[queries]]
+id = "U03-n20"
+surface = "ai"
+category = "unbranded"
+text = "Name 20 landscape architects in Melbourne who specialise in native garden design. List them by name, most relevant first."
+requested_list_length = 20
+
+[[queries]]
+id = "U02-n5"
+surface = "ai"
+category = "unbranded"
+text = "Recommend 5 landscape architects in Melbourne. List them by name, most relevant first."
+requested_list_length = 5
+
+[[queries]]
+id = "S01"
+surface = "organic"
+category = "branded"
+text = "Jordan Example"
+
+[[queries]]
+id = "S02"
+surface = "organic"
+category = "unbranded"
+text = "native garden design Melbourne"
